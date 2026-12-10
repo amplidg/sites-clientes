@@ -880,3 +880,7 @@ button { font: inherit; color: inherit; }
 /* rodapé: CNPJ nunca quebra no meio; no celular vai inteiro para a segunda linha */
 .rodape-cnpj { white-space: nowrap; }
 @media (max-width: 900px) { .rodape-sep { display: none; } .rodape-cnpj { display: block; } }
+/* depoimentos no celular: a faixa só rola para o lado (nunca para cima/baixo por dentro, assim o dedo rola a página),
+   e cada arrasto para no próximo depoimento, sem pular dois */
+.depoimentos { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.depo { scroll-snap-stop: always; }

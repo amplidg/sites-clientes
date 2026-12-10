@@ -66,12 +66,18 @@
       [...pontos.children].forEach((p, k) => p.classList.toggle("ativo", k === a));
       ant.disabled = trilhoDepo.scrollLeft < 5;
       prox.disabled = trilhoDepo.scrollLeft + trilhoDepo.clientWidth >= trilhoDepo.scrollWidth - 5;
-      // a faixa fica da altura do(s) depoimento(s) na tela: bolinhas e setas acompanham a caixa (pedido do Lucas)
-      const pv = porVez(), visiveis = [...cards].slice(a * pv, a * pv + pv);
+    };
+    // a faixa fica da altura do(s) depoimento(s) na tela: bolinhas e setas acompanham a caixa (pedido do Lucas).
+    // Só depois que a rolagem para: mudar a altura no meio do arrasto atrapalhava o encaixe no celular.
+    const ajustarAltura = (vizinhos = false) => {
+      const pv = porVez(), a = Math.min(atual(), paginas() - 1);
+      // durante o arrasto, cabe também o depoimento de cada lado (nada fica cortado); ao parar, só o da tela
+      const visiveis = [...cards].slice(Math.max(0, (vizinhos ? a - 1 : a) * pv), (vizinhos ? a + 2 : a + 1) * pv);
       const cs = getComputedStyle(trilhoDepo);
       const alto = Math.max(...visiveis.map((c) => c.offsetHeight)) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
       if (alto > 0 && Math.abs(trilhoDepo.offsetHeight - alto) > 1) trilhoDepo.style.height = alto + "px";
     };
+    const assentou = () => { desenhar(); ajustarAltura(); };
     const ir = (dir) => {
       const alvo = cards[Math.min(cards.length - 1, Math.max(0, (atual() + dir) * porVez()))];
       trilhoDepo.scrollTo({ left: alvo.offsetLeft - trilhoDepo.firstElementChild.offsetLeft });
@@ -79,11 +85,21 @@
     ant.addEventListener("click", () => ir(-1));
     prox.addEventListener("click", () => ir(1));
     let fimRolagem;
-    trilhoDepo.addEventListener("scroll", () => { desenhar(); clearTimeout(fimRolagem); fimRolagem = setTimeout(desenhar, 160); }, { passive: true });
-    trilhoDepo.addEventListener("scrollend", desenhar);
-    window.addEventListener("resize", () => { trilhoDepo.style.height = ""; desenhar(); });
-    window.addEventListener("load", desenhar);
-    desenhar();
+    let rolando = false;
+    trilhoDepo.addEventListener("scroll", () => {
+      desenhar();
+      if (!rolando) { rolando = true; ajustarAltura(true); }
+      clearTimeout(fimRolagem); fimRolagem = setTimeout(() => { rolando = false; assentou(); }, 180);
+    }, { passive: true });
+    trilhoDepo.addEventListener("scrollend", () => { rolando = false; assentou(); });
+    // só quando a LARGURA muda: no celular a barra de endereço some/aparece ao rolar e dispara "resize" na altura
+    let larguraAntes = innerWidth;
+    window.addEventListener("resize", () => {
+      if (innerWidth === larguraAntes) return;
+      larguraAntes = innerWidth; trilhoDepo.style.height = ""; assentou();
+    });
+    window.addEventListener("load", assentou);
+    assentou();
   }
 
   /* ---------- manifesto (vídeo de 2020) ---------- */
