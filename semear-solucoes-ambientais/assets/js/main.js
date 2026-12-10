@@ -239,7 +239,8 @@
 
   const saida = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: { trigger: hero, start: "top top", end: "+=170%", scrub: 1, pin: true, anticipatePin: 1 },
+    // scrub curto: com 1 s a abertura "atrasava" atrás da rolagem e parecia travar no começo (a rolagem suave já suaviza)
+    scrollTrigger: { trigger: hero, start: "top top", end: "+=170%", scrub: 0.3, pin: true, anticipatePin: 1 },
   });
   const heroST = saida.scrollTrigger;
   saida
