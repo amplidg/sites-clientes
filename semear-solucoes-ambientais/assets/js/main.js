@@ -221,7 +221,8 @@
     // sem "scale" na entrada: com as camadas fixas, crescer a partir de pequeno deixaria o símbolo borrado
     .from(".sl-fo", { yPercent: 35, opacity: 0, duration: 1.6 }, 0.35)
     .from(".sl-pe", { yPercent: 45, rotation: -12, opacity: 0, transformOrigin: "50% 75%", duration: 1.7, ease: "back.out(1.4)" }, 0.6)
-    .from(".hero-botoes .btn", { y: 30, opacity: 0, duration: 1, stagger: 0.1, clearProps: "transform" }, 1)
+    // botões já nascem no lugar (pedido do Lucas): só aparecem, sem subir
+    .from(".hero-botoes .btn", { opacity: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" }, 1)
     .from(".topo-nav", { y: -30, opacity: 0, duration: 1 }, 0.9)
     .from(".hero-rolar", { opacity: 0, duration: 1 }, 1.3)
     .from(".hero-arco path", { strokeDasharray: 3000, strokeDashoffset: 3000, duration: 2.4, ease: "power2.inOut", stagger: 0.2 }, 0.2);
