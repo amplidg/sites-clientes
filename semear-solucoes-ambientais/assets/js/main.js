@@ -78,14 +78,46 @@
       if (alto > 0 && Math.abs(trilhoDepo.offsetHeight - alto) > 1) trilhoDepo.style.height = alto + "px";
     };
     const assentou = () => { desenhar(); ajustarAltura(); };
+    let rolando = false;
     const ir = (dir) => {
       const alvo = cards[Math.min(cards.length - 1, Math.max(0, (atual() + dir) * porVez()))];
-      trilhoDepo.scrollTo({ left: alvo.offsetLeft - trilhoDepo.firstElementChild.offsetLeft });
+      trilhoDepo.scrollTo({ left: alvo.offsetLeft - trilhoDepo.firstElementChild.offsetLeft, behavior: "smooth" });
     };
+    // celular/tablet: o próprio site controla o arrasto com o dedo. Cada arrasto anda exatamente 1 depoimento
+    // (o encaixe nativo do navegador variava entre aparelhos: parava no meio ou pulava 2, principalmente no fim)
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      trilhoDepo.classList.add("depo-toque");
+      let x0 = 0, y0 = 0, s0 = 0, t0 = 0, pag0 = 0, eixo = null, dx = 0;
+      trilhoDepo.addEventListener("touchstart", (e) => {
+        const t = e.touches[0];
+        x0 = t.clientX; y0 = t.clientY; s0 = trilhoDepo.scrollLeft; t0 = performance.now();
+        pag0 = Math.min(atual(), paginas() - 1); eixo = null; dx = 0;
+      }, { passive: true });
+      trilhoDepo.addEventListener("touchmove", (e) => {
+        const t = e.touches[0];
+        dx = t.clientX - x0;
+        const dy = t.clientY - y0;
+        if (!eixo && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+          eixo = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+          if (eixo === "x") { rolando = true; ajustarAltura(true); }
+        }
+        if (eixo === "x") trilhoDepo.scrollLeft = s0 - dx; // o dedo leva a faixa junto
+      }, { passive: true });
+      const soltar = () => {
+        if (eixo !== "x") return;
+        const rapido = Math.abs(dx) / (performance.now() - t0) > 0.35; // um "peteleco" rápido também conta
+        const dir = (Math.abs(dx) > 50 || (rapido && Math.abs(dx) > 15)) ? (dx < 0 ? 1 : -1) : 0;
+        const pag = Math.min(paginas() - 1, Math.max(0, pag0 + dir));
+        const alvo = cards[Math.min(cards.length - 1, pag * porVez())];
+        trilhoDepo.scrollTo({ left: alvo.offsetLeft - trilhoDepo.firstElementChild.offsetLeft, behavior: "smooth" });
+        eixo = null;
+      };
+      trilhoDepo.addEventListener("touchend", soltar, { passive: true });
+      trilhoDepo.addEventListener("touchcancel", soltar, { passive: true });
+    }
     ant.addEventListener("click", () => ir(-1));
     prox.addEventListener("click", () => ir(1));
     let fimRolagem;
-    let rolando = false;
     trilhoDepo.addEventListener("scroll", () => {
       desenhar();
       if (!rolando) { rolando = true; ajustarAltura(true); }
