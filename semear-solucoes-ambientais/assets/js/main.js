@@ -69,7 +69,10 @@
     };
     // a faixa fica da altura do(s) depoimento(s) na tela: bolinhas e setas acompanham a caixa (pedido do Lucas).
     // Só depois que a rolagem para: mudar a altura no meio do arrasto atrapalhava o encaixe no celular.
+    const celular = window.matchMedia("(max-width: 900px)");
     const ajustarAltura = (vizinhos = false) => {
+      // celular/tablet: todos os depoimentos têm a mesma altura (CSS), a faixa não muda de tamanho (pedido do Lucas)
+      if (celular.matches) { if (trilhoDepo.style.height) trilhoDepo.style.height = ""; return; }
       const pv = porVez(), a = Math.min(atual(), paginas() - 1);
       // durante o arrasto, cabe também o depoimento de cada lado (nada fica cortado); ao parar, só o da tela
       const visiveis = [...cards].slice(Math.max(0, (vizinhos ? a - 1 : a) * pv), (vizinhos ? a + 2 : a + 1) * pv);

@@ -886,3 +886,10 @@ button { font: inherit; color: inherit; }
 .depo { scroll-snap-stop: always; }
 /* toque: o navegador não arrasta nem encaixa a faixa sozinho (o site faz isso); rolar a página para cima/baixo segue normal */
 .depoimentos.depo-toque { touch-action: pan-y; scroll-snap-type: none; scroll-behavior: auto; }
+/* celular/tablet: depoimentos todos da mesma altura (a do maior); nome sempre no rodapé do cartão.
+   Bolinhas e setas ficam paradas logo abaixo, nada sobe ou desce ao trocar de depoimento */
+@media (max-width: 900px) {
+  .depoimentos { align-items: stretch; height: auto; }
+  .depo { grid-template-rows: auto 1fr auto; }
+  .depo .depo-autor { align-self: end; }
+}
