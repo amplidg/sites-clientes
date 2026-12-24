@@ -893,3 +893,9 @@ button { font: inherit; color: inherit; }
   .depo { grid-template-rows: auto 1fr auto; }
   .depo .depo-autor { align-self: end; }
 }
+/* logos (20): 10 por vez, 5 + 5 no computador; no celular/tablet seguem 2 por linha */
+@media (min-width: 901px) {
+  .logos { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .logos li { aspect-ratio: 3 / 2; padding: 14px 16px; }
+  .logos img { max-width: 82%; }
+}

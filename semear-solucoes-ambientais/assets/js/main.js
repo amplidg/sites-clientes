@@ -26,10 +26,10 @@
   });
   menuCel.querySelectorAll("a").forEach((a) => a.addEventListener("click", fecharMenu));
 
-  /* ---------- logos dos clientes: 8 por vez (4 em cima, 4 embaixo), troca sozinha a cada 5 s ---------- */
+  /* ---------- logos dos clientes: 10 por vez (5 em cima, 5 embaixo), troca sozinha a cada 5 s ---------- */
   const gradeLogos = document.querySelector(".logos");
   if (gradeLogos) {
-    const logos = [...gradeLogos.children], POR_VEZ = 8;
+    const logos = [...gradeLogos.children], POR_VEZ = 10;
     const grupos = Math.ceil(logos.length / POR_VEZ);
     let grupo = 0, trocando = false;
     const mostrar = (g) => logos.forEach((li, k) => li.classList.toggle("fora", Math.floor(k / POR_VEZ) !== g));
