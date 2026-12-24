@@ -6,7 +6,7 @@
 
   // todos os botões de WhatsApp
   document.querySelectorAll("[data-whats]").forEach((a) => {
-    a.href = linkWhats();
+    a.href = linkWhats(a.dataset.whats || undefined); // data-whats="..." = mensagem própria
     a.target = "_blank";
     a.rel = "noopener";
   });
@@ -416,6 +416,12 @@
   mm.add("(max-width: 900px)", () => {
     aoEntrar(".foto-campo", { x: 120, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out" }, ".campo-trilho");
   });
+
+  // ESG: os três cartões sobem em cascata; fotos aparecem uma a uma
+  aoEntrar(".esg-cartao", { y: 50, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out", clearProps: "transform" }, ".esg-letras");
+  aoEntrar(".esg-texto > :not(.btn)", { y: 40, opacity: 0, duration: 1, stagger: 0.1, ease: "power3.out", clearProps: "transform" }, ".esg-texto");
+  aoEntrar(".esg-texto .btn", { opacity: 0, duration: 0.8, delay: 0.3, ease: "power2.out" }, ".esg-texto");
+  aoEntrar(".esg-foto", { y: 50, opacity: 0, scale: 0.96, duration: 1, stagger: 0.1, ease: "power3.out", clearProps: "transform" }, ".esg-fotos");
 
   // custo: cada documento cai na mesa; depois leva o carimbo (com tranco) ou as fitas de embargo
   gsap.utils.toArray(".doc-item").forEach((item, i) => {
