@@ -899,3 +899,28 @@ button { font: inherit; color: inherit; }
   .logos li { aspect-ratio: 3 / 2; padding: 14px 16px; }
   .logos img { max-width: 82%; }
 }
+/* endereços (Braço do Norte e Tubarão): dois cartões com mapa, lado a lado; um embaixo do outro no celular */
+.dados > div:last-child { grid-column: 1 / -1; }
+.enderecos { grid-column: 1 / -1; }
+.enderecos > h3 { margin-bottom: 24px; text-align: center; font-size: clamp(1.6rem, 2.4vw, 2.1rem); color: var(--verde-noite); }
+.enderecos-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.endereco { display: flex; flex-direction: column; padding: 12px; border-radius: 32px; background: #fff; box-shadow: var(--sombra-flutua); }
+.endereco .mapa { height: auto; aspect-ratio: 16 / 10; border-radius: 22px; box-shadow: none; }
+.endereco .mapa iframe { display: block; }
+.endereco-info { flex: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 22px 14px 14px; }
+.endereco address { align-self: flex-start; font-style: normal; line-height: 1.5; color: var(--tinta); }
+.endereco address strong { display: block; margin-bottom: 6px; font: 700 1.35rem/1.2 var(--f-titulo); color: var(--verde-noite); }
+.endereco-rota { flex: none; color: var(--verde-texto); background: #E6F3EB; }
+.endereco-rota:hover { background: #D5EBDE; transform: translateY(-2px); }
+.endereco-rota svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+@media (max-width: 1100px) { .endereco-info { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 900px) {
+  .contato-grade > .enderecos { order: 7; margin-top: 44px; }
+}
+@media (max-width: 700px) {
+  .enderecos-grade { grid-template-columns: 1fr; gap: 18px; }
+  .endereco { border-radius: 26px; }
+  .endereco .mapa { aspect-ratio: 3 / 2; border-radius: 18px; }
+  .endereco-info { align-items: stretch; gap: 16px; padding: 18px 10px 8px; text-align: center; }
+  .endereco address { align-self: center; }
+}

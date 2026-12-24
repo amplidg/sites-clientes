@@ -453,7 +453,7 @@
   // contato
   aoEntrar(".form", { x: 100, rotate: 2, opacity: 0, duration: 1.2, ease: "power3.out" }, ".contato-grade");
   aoEntrar(".dados > div, .btn-whats-grande", { y: 30, opacity: 0, duration: 0.9, stagger: 0.08, ease: "power3.out", clearProps: "transform" }, ".contato-grade");
-  aoEntrar(".mapa", { y: 60, opacity: 0, duration: 1.1, ease: "power3.out" }, ".mapa", "top 90%");
+  aoEntrar(".endereco", { y: 60, opacity: 0, duration: 1.1, stagger: 0.12, ease: "power3.out", clearProps: "transform" }, ".enderecos", "top 90%");
   aoEntrar(".avaliar-faixa", { scale: 0.9, opacity: 0, duration: 1, ease: "back.out(1.6)" }, ".avaliar");
 
   // menu ganha sombra depois da abertura
