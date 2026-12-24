@@ -960,3 +960,6 @@ button { font: inherit; color: inherit; }
   .esg-cartao h3 { align-self: end; margin-bottom: 4px; font-size: 1.3rem; }
   .esg-cartao p { align-self: start; }
 }
+/* ESG → O custo: menos espaço entre os blocos; o brilho rosado desce para não aparecer cortado na emenda (pedido do Lucas) */
+.esg { padding-bottom: clamp(44px, 4vw, 60px); }
+.custo-noite { padding-top: clamp(36px, 4vw, 60px); background: radial-gradient(45% 26% at 96% 36%, rgba(226, 83, 58, .07), transparent 70%), #fff; }
